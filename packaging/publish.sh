@@ -7,7 +7,7 @@ version=$(<VERSION)
 [[ $(git rev-parse HEAD) == "$GITHUB_SHA" ]]
 tag="v$version"
 run="video-h265-$version-native-installer.run"
-deb="infiltrator-video-h265_${version}_amd64.deb"
+deb="video-h265_${version}_amd64.deb"
 [[ -s dist/$run && -s dist/$deb && ! -L dist/$run && ! -L dist/$deb ]]
 [[ $(dpkg-deb -f "dist/$deb" X-Infiltrator-Source-Revision) == "$GITHUB_SHA" ]]
 grep -Fq "revision='$GITHUB_SHA'" "dist/$run"
@@ -31,7 +31,7 @@ if gh release view "$tag" --json isDraft > /dev/null 2>&1; then
 else
     gh release create "$tag" "dist/$run" "dist/$deb" --target "$GITHUB_SHA" --draft \
         --title "Video-H265 $version" \
-        --notes 'Installs video-h265.so in the existing folder. The native installer reports missing build tools without installing other packages. The provider still accepts test records only.'
+        --notes 'The Debian package is video-h265. Both installers place video-h265.so in the existing folder. The native installer reports missing build tools without installing other packages. The provider still accepts test records only.'
 fi
 verify draft
 gh release edit "$tag" --draft=false --latest
