@@ -5,7 +5,7 @@ set -euo pipefail
 export LC_ALL=C
 cd "$(dirname "$0")/.."
 umask 022
-readonly repository='Video-H265' module='sample-video-h265.so'
+readonly repository='Video-H265' module='video-h265.so'
 readonly directory='/System/Resources/DataTypes/Video'
 readonly package="infiltrator-video-h265"
 readonly common='6c8afb0a16d3aa74ee05d486f06afc63dd8b8ecf'
@@ -47,8 +47,8 @@ X-Infiltrator-Source-Revision: $revision
 X-Infiltrator-Common-Revision: $common
 X-Infiltrator-Native-Profile: $profile
 X-Infiltrator-Resource-SHA256: $sha
-Description: InfiltratorOS $repository sample for the Video v1 ABI
- Standalone example module. It recognises synthetic test records only.
+Description: InfiltratorOS $repository provider for the Video v1 ABI
+ This module accepts only test records. Real files are unsupported.
 CONTROL
 deb="${package}_${version}_${arch}.deb"
 dpkg-deb --root-owner-group -Zxz --build "$root" "$stage/$deb"
