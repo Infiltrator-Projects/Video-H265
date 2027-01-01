@@ -31,7 +31,7 @@ if gh release view "$tag" --json isDraft > /dev/null 2>&1; then
 else
     gh release create "$tag" "dist/$run" "dist/$deb" --target "$GITHUB_SHA" --draft \
         --title "Video-H265 $version" \
-        --notes 'The Debian package is video-h265. Both installers place video-h265.so in the existing folder. The native installer reports missing build tools without installing other packages. The provider still accepts test records only.'
+        --notes 'The Debian package is video-h265. Both installers install /System/Libraries/Video/H.265.so. The native installer reports missing build tools without installing other packages. The provider still accepts test records only.'
 fi
 verify draft
 gh release edit "$tag" --draft=false --latest
